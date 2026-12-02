@@ -1,0 +1,21 @@
+//@schema app.schema.dcf
+// <- keyword.directive
+
+// Ordinary comment
+// <- comment
+
+name = chirp
+// <- property
+//   ^ operator
+//     ^ string
+
+port = 8080
+// <- property
+//     ^ number
+
+timeout = 5s
+// <- property
+//        ^ number
+
+enabled = true
+//        ^ boolean

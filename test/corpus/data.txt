@@ -1,0 +1,196 @@
+==================
+Scalars and units
+==================
+
+//@schema app.schema.dcf
+// comment
+name = chirp
+almost = truex
+enabled = true
+disabled = false
+port = 8080
+hex = 0xff_00
+ratio = 1.5e-2
+timeout = 250ms
+cache = 64KiB
+title = "hello\nworld\u{2603}"
+raw = `C:\Users\dev`
+
+---
+
+(document
+  (schema_directive)
+  (comment)
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (value
+      (scalar
+        (bare_word))))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (value
+      (scalar
+        (bare_word))))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (value
+      (scalar
+        (boolean))))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (value
+      (scalar
+        (boolean))))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (value
+      (scalar
+        (integer))))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (value
+      (scalar
+        (integer))))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (value
+      (scalar
+        (float))))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (value
+      (scalar
+        (duration))))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (value
+      (scalar
+        (size))))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (value
+      (scalar
+        (quoted_string
+          (escape_sequence)
+          (escape_sequence)))))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (value
+      (scalar
+        (raw_string)))))
+
+==================
+Dotted keys, tables, lists, and block strings
+==================
+
+database.path = data/chirp.sqlite3
+env {
+  "X-Request-Source" = "chirp web"
+  type = local
+}
+routes = [
+  { method = GET, path = / }
+  { method = POST, path = /login }
+]
+note = """
+  hello
+  world
+"""
+
+---
+
+(document
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier))
+      (key_segment
+        (identifier)))
+    value: (value
+      (scalar
+        (bare_word))))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (table
+      (member
+        key: (dotted_key
+          (key_segment
+            (quoted_string)))
+        value: (value
+          (scalar
+            (quoted_string))))
+      (member
+        key: (dotted_key
+          (key_segment
+            (identifier)))
+        value: (value
+          (scalar
+            (bare_word))))))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (value
+      (list
+        (value
+          (table
+            (member
+              key: (dotted_key
+                (key_segment
+                  (identifier)))
+              value: (value
+                (scalar
+                  (bare_word))))
+            (member
+              key: (dotted_key
+                (key_segment
+                  (identifier)))
+              value: (value
+                (scalar
+                  (bare_word))))))
+        (value
+          (table
+            (member
+              key: (dotted_key
+                (key_segment
+                  (identifier)))
+              value: (value
+                (scalar
+                  (bare_word))))
+            (member
+              key: (dotted_key
+                (key_segment
+                  (identifier)))
+              value: (value
+                (scalar
+                  (bare_word)))))))))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (value
+      (block_string))))

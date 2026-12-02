@@ -1,0 +1,37 @@
+{
+  "grammars": [
+    {
+      "name": "dcf",
+      "camelcase": "Dcf",
+      "scope": "source.dcf",
+      "file-types": [
+        "dcf"
+      ],
+      "injection-regex": "^dcf$",
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.4.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for DCF 0.4 configuration and schema files",
+    "authors": [
+      {
+        "name": "17robots",
+        "email": "mdray@duck.com",
+        "url": "https://github.com/17robots"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/17robots/tree-sitter-dcf"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true
+  }
+}

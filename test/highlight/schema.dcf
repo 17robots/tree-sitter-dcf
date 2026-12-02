@@ -1,0 +1,25 @@
+type Port = u16 min 1
+// <- keyword.type
+//   ^ type.definition
+//          ^ type.builtin
+//              ^ keyword
+//                  ^ number
+
+/// Endpoint URL.
+// <- comment.documentation
+
+site: string format url
+// <- property
+//    ^ type.builtin
+//           ^ keyword
+//                  ^ constant.builtin
+
+tls?: { cert: string }
+// ^ operator
+
+hosts: map (string format host) { Port }
+//     ^ keyword
+//          ^ type.builtin
+//                 ^ keyword
+//                        ^ constant.builtin
+//                                ^ type

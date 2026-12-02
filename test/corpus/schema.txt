@@ -1,0 +1,166 @@
+==================
+DCF 0.4 schema aliases, formats, map keys, and tagged unions
+==================
+
+type Port = u16 min 1
+type Local = { kind: "local", path: string min 1 }
+type S3 = { kind: "s3", bucket: string min 1 }
+
+/// Service endpoint.
+site: string format url
+port: Port = 8080
+tls?: {
+  cert: string min 1
+  key: string min 1
+}
+method: GET | POST | DELETE = GET
+hosts: map (string format host max 64) { Port } min 1
+storage: Local | S3
+backup: { kind: "none" } | { kind: "s3", bucket: string }
+
+---
+
+(document
+  (type_alias
+    name: (identifier)
+    type: (schema_type
+      (primitive_type))
+    (modifier
+      value: (integer)))
+  (type_alias
+    name: (identifier)
+    type: (schema_type
+      (schema_table
+        (schema_rule
+          key: (key_segment
+            (identifier))
+          type: (schema_type
+            (quoted_string)))
+        (schema_rule
+          key: (key_segment
+            (identifier))
+          type: (schema_type
+            (primitive_type))
+          (modifier
+            value: (integer))))))
+  (type_alias
+    name: (identifier)
+    type: (schema_type
+      (schema_table
+        (schema_rule
+          key: (key_segment
+            (identifier))
+          type: (schema_type
+            (quoted_string)))
+        (schema_rule
+          key: (key_segment
+            (identifier))
+          type: (schema_type
+            (primitive_type))
+          (modifier
+            value: (integer))))))
+  (doc_comment)
+  (schema_rule
+    key: (key_segment
+      (identifier))
+    type: (schema_type
+      (primitive_type))
+    (modifier
+      format: (format_name)))
+  (schema_rule
+    key: (key_segment
+      (identifier))
+    type: (schema_type
+      (type_ref
+        (identifier)))
+    default: (value
+      (scalar
+        (integer))))
+  (schema_rule
+    key: (key_segment
+      (identifier))
+    type: (schema_type
+      (schema_table
+        (schema_rule
+          key: (key_segment
+            (identifier))
+          type: (schema_type
+            (primitive_type))
+          (modifier
+            value: (integer)))
+        (schema_rule
+          key: (key_segment
+            (identifier))
+          type: (schema_type
+            (primitive_type))
+          (modifier
+            value: (integer))))))
+  (schema_rule
+    key: (key_segment
+      (identifier))
+    type: (schema_type
+      (choice_type
+        (choice_item
+          (type_ref
+            (identifier)))
+        (choice_item
+          (type_ref
+            (identifier)))
+        (choice_item
+          (type_ref
+            (identifier)))))
+    default: (value
+      (scalar
+        (bare_word))))
+  (schema_rule
+    key: (key_segment
+      (identifier))
+    type: (schema_type
+      (schema_map
+        key: (schema_map_key
+          (schema_type
+            (primitive_type))
+          (modifier
+            format: (format_name))
+          (modifier
+            value: (integer)))
+        value: (schema_type
+          (type_ref
+            (identifier)))))
+    (modifier
+      value: (integer)))
+  (schema_rule
+    key: (key_segment
+      (identifier))
+    type: (schema_type
+      (choice_type
+        (choice_item
+          (type_ref
+            (identifier)))
+        (choice_item
+          (type_ref
+            (identifier))))))
+  (schema_rule
+    key: (key_segment
+      (identifier))
+    type: (schema_type
+      (choice_type
+        (choice_item
+          (schema_table
+            (schema_rule
+              key: (key_segment
+                (identifier))
+              type: (schema_type
+                (quoted_string)))))
+        (choice_item
+          (schema_table
+            (schema_rule
+              key: (key_segment
+                (identifier))
+              type: (schema_type
+                (quoted_string)))
+            (schema_rule
+              key: (key_segment
+                (identifier))
+              type: (schema_type
+                (primitive_type)))))))))
