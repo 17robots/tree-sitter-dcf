@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-dcf",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Tree-sitter grammar for DCF 0.4 configuration and schema files",
   "repository": "https://github.com/17robots/tree-sitter-dcf",
   "license": "MIT",

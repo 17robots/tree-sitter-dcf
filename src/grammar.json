@@ -116,6 +116,18 @@
             "type": "SYMBOL",
             "name": "modifier"
           }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": ","
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -442,8 +454,52 @@
           "name": "integer"
         },
         {
-          "type": "SYMBOL",
-          "name": "primitive_type"
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "primitive_type"
+          },
+          "named": true,
+          "value": "bare_word"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "format_name"
+          },
+          "named": true,
+          "value": "bare_word"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "type"
+              },
+              {
+                "type": "STRING",
+                "value": "map"
+              },
+              {
+                "type": "STRING",
+                "value": "min"
+              },
+              {
+                "type": "STRING",
+                "value": "max"
+              },
+              {
+                "type": "STRING",
+                "value": "format"
+              }
+            ]
+          },
+          "named": true,
+          "value": "bare_word"
         },
         {
           "type": "SYMBOL",
@@ -1304,15 +1360,19 @@
         "members": [
           {
             "type": "PATTERN",
-            "value": "[A-Za-z_][A-Za-z0-9_]*[\\-.:@+/][A-Za-z0-9_\\-.:@+/]*"
+            "value": "[A-Za-z_][A-Za-z0-9_]*(?:[\\-.:@+]|\\/[A-Za-z0-9_\\-.:@+])(?:[A-Za-z0-9_\\-.:@+]|\\/[A-Za-z0-9_\\-.:@+])*\\/?"
           },
           {
             "type": "PATTERN",
-            "value": "\\/[A-Za-z0-9_\\-.:@+/]*"
+            "value": "[A-Za-z_][A-Za-z0-9_]*\\/"
           },
           {
             "type": "PATTERN",
-            "value": "\\.(?:[A-Za-z_\\-.:@+/][A-Za-z0-9_\\-.:@+/]*)?"
+            "value": "\\/(?:[A-Za-z0-9_\\-.:@+](?:[A-Za-z0-9_\\-.:@+]|\\/[A-Za-z0-9_\\-.:@+])*\\/?)?"
+          },
+          {
+            "type": "PATTERN",
+            "value": "\\.(?:(?:[A-Za-z_\\-.:@+]|\\/[A-Za-z0-9_\\-.:@+])(?:[A-Za-z0-9_\\-.:@+]|\\/[A-Za-z0-9_\\-.:@+])*\\/?)?"
           }
         ]
       }

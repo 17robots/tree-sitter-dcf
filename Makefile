@@ -4,7 +4,7 @@ endif
 
 LANGUAGE_NAME := tree-sitter-dcf
 HOMEPAGE_URL := https://github.com/17robots/tree-sitter-dcf
-VERSION := 0.4.0
+VERSION := 0.4.1
 
 # repository
 SRC_DIR := src

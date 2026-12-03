@@ -38,10 +38,6 @@
           "named": true
         },
         {
-          "type": "primitive_type",
-          "named": true
-        },
-        {
           "type": "quoted_string",
           "named": true
         },

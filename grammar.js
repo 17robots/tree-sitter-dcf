@@ -26,7 +26,8 @@ module.exports = grammar({
         field("name", $.identifier),
         "=",
         field("type", $.schema_type),
-        repeat($.modifier)
+        repeat($.modifier),
+        optional(",")
       ),
 
     schema_rule: ($) =>
@@ -86,7 +87,9 @@ module.exports = grammar({
         $.size,
         $.float,
         $.integer,
-        $.primitive_type,
+        alias($.primitive_type, $.bare_word),
+        alias($.format_name, $.bare_word),
+        alias(choice("type", "map", "min", "max", "format"), $.bare_word),
         $.type_ref,
         $.bare_word
       ),
@@ -279,15 +282,15 @@ module.exports = grammar({
     identifier: (_) => /[A-Za-z_][A-Za-z0-9_]*/,
 
     // Matches bare words containing punctuation (paths, host:port, flags, etc.)
-    // or starting with "/" or "." (not before a digit), without lookahead.
-    // Plain identifier-shaped bare words are matched via `identifier` so Tree-sitter's
-    // `word` rule keeps keywords (type, min, max, format, true, false, ...) intact.
+    // or starting with "/" or "." (not before a digit), without lookahead and
+    // never matching "//" (which starts a comment).
     bare_word: (_) =>
       token(
         choice(
-          /[A-Za-z_][A-Za-z0-9_]*[\-.:@+/][A-Za-z0-9_\-.:@+/]*/,
-          /\/[A-Za-z0-9_\-.:@+/]*/,
-          /\.(?:[A-Za-z_\-.:@+/][A-Za-z0-9_\-.:@+/]*)?/
+          /[A-Za-z_][A-Za-z0-9_]*(?:[\-.:@+]|\/[A-Za-z0-9_\-.:@+])(?:[A-Za-z0-9_\-.:@+]|\/[A-Za-z0-9_\-.:@+])*\/?/,
+          /[A-Za-z_][A-Za-z0-9_]*\//,
+          /\/(?:[A-Za-z0-9_\-.:@+](?:[A-Za-z0-9_\-.:@+]|\/[A-Za-z0-9_\-.:@+])*\/?)?/,
+          /\.(?:(?:[A-Za-z_\-.:@+]|\/[A-Za-z0-9_\-.:@+])(?:[A-Za-z0-9_\-.:@+]|\/[A-Za-z0-9_\-.:@+])*\/?)?/
         )
       ),
   },

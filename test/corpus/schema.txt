@@ -164,3 +164,42 @@ backup: { kind: "none" } | { kind: "s3", bucket: string }
                 (identifier))
               type: (schema_type
                 (primitive_type)))))))))
+
+==================
+Keyword choices, trailing comma on alias, and bare words with slashes
+==================
+
+type Port = u16 min 1,
+kind: url | email | map | string
+path: string = /var/lib/app
+
+---
+
+(document
+  (type_alias
+    name: (identifier)
+    type: (schema_type
+      (primitive_type))
+    (modifier
+      value: (integer)))
+  (schema_rule
+    key: (key_segment
+      (identifier))
+    type: (schema_type
+      (choice_type
+        (choice_item
+          (bare_word))
+        (choice_item
+          (bare_word))
+        (choice_item
+          (bare_word))
+        (choice_item
+          (bare_word)))))
+  (schema_rule
+    key: (key_segment
+      (identifier))
+    type: (schema_type
+      (primitive_type))
+    default: (value
+      (scalar
+        (bare_word)))))
