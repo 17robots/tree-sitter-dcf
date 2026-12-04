@@ -1,6 +1,6 @@
 # tree-sitter-dcf
 
-Tree-sitter grammar (ABI 15) and highlight/fold/indent/locals queries for **DCF 0.4** configuration files (`.dcf`) and schema files (`.schema.dcf`).
+Tree-sitter grammar (ABI 15) and highlight/fold/indent/locals queries for **DCF 0.5** configuration files (`.dcf`) and schema files (`.schema.dcf`).
 
 - Spec & SDKs: [17robots/dcf](https://github.com/17robots/dcf)
 - Generated with `tree-sitter 0.25.8` (pure `grammar.js`, zero external scanner)

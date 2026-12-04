@@ -1,6 +1,17 @@
 //@schema app.schema.dcf
 // <- keyword.directive
 
+/* Block comment */
+// <- comment
+
+extend base.dcf
+// <- keyword.import
+//     ^ string
+
+use shared/logging.dcf
+// <- keyword.import
+//  ^ string
+
 // Ordinary comment
 // <- comment
 
@@ -8,6 +19,11 @@ name = chirp
 // <- property
 //   ^ operator
 //     ^ string
+
+backup_db = use shared/db.dcf
+// <- property
+//          ^ keyword.import
+//              ^ string
 
 port = 8080
 // <- property

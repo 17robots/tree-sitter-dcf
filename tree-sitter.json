@@ -12,9 +12,9 @@
     }
   ],
   "metadata": {
-    "version": "0.4.1",
+    "version": "0.5.0",
     "license": "MIT",
-    "description": "Tree-sitter grammar for DCF 0.4 configuration and schema files",
+    "description": "Tree-sitter grammar for DCF 0.5 configuration and schema files",
     "authors": [
       {
         "name": "17robots",

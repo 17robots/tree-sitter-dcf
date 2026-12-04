@@ -1,4 +1,4 @@
-"""Tree-sitter grammar for DCF 0.4 configuration and schema files"""
+"""Tree-sitter grammar for DCF 0.5 configuration and schema files"""
 
 from importlib.resources import files as _files
 

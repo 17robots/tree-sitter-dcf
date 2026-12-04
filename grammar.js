@@ -1,24 +1,36 @@
 /// <reference types="tree-sitter-cli/dsl" />
-// Tree-sitter grammar for DCF 0.4 data files (.dcf) and schemas (.schema.dcf).
+// Tree-sitter grammar for DCF 0.5 data files (.dcf) and schemas (.schema.dcf).
 
 module.exports = grammar({
   name: "dcf",
 
   word: ($) => $.identifier,
 
-  extras: ($) => [/[ \t\r\n]+/, $.schema_directive, $.doc_comment, $.comment],
+  extras: ($) => [/[ \t\r\n]+/, $.schema_directive, $.doc_comment, $.comment, $.block_comment],
 
   conflicts: ($) => [
     [$.schema_rule],
     [$.type_alias],
+    [$.schema_use, $.choice_item],
   ],
 
   rules: {
-    document: ($) => repeat(choice($.type_alias, $.schema_rule, $.member)),
+    document: ($) =>
+      repeat(choice($.use_statement, $.extend_statement, $.type_alias, $.schema_rule, $.member)),
 
     schema_directive: (_) => token(prec(3, seq("//@schema", /[^\r\n]*/))),
     doc_comment: (_) => token(prec(2, seq("///", /[^\r\n]*/))),
     comment: (_) => token(prec(1, seq("//", /[^\r\n]*/))),
+    block_comment: (_) => token(seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/")),
+
+    use_path: ($) =>
+      choice($.quoted_string, $.raw_string, $.bare_word, alias($.identifier, $.bare_word)),
+
+    use_statement: ($) => seq("use", field("path", $.use_path), optional(",")),
+    extend_statement: ($) => seq("extend", field("path", $.use_path), optional(",")),
+
+    schema_use: ($) => seq("use", field("path", $.use_path)),
+    value_use: ($) => seq("use", field("path", $.use_path)),
 
     type_alias: ($) =>
       seq(
@@ -44,6 +56,7 @@ module.exports = grammar({
     schema_type: ($) =>
       choice(
         $.choice_type,
+        $.schema_use,
         $.schema_table,
         $.schema_list,
         $.schema_map,
@@ -58,7 +71,8 @@ module.exports = grammar({
         $.type_ref
       ),
 
-    schema_table: ($) => seq("{", repeat($.schema_rule), "}"),
+    schema_table: ($) =>
+      seq("{", repeat(choice($.use_statement, $.extend_statement, $.schema_rule)), "}"),
 
     schema_list: ($) => seq("[", $.schema_type, repeat($.modifier), "]"),
 
@@ -79,6 +93,7 @@ module.exports = grammar({
 
     choice_item: ($) =>
       choice(
+        $.schema_use,
         $.schema_table,
         $.quoted_string,
         $.raw_string,
@@ -89,7 +104,7 @@ module.exports = grammar({
         $.integer,
         alias($.primitive_type, $.bare_word),
         alias($.format_name, $.bare_word),
-        alias(choice("type", "map", "min", "max", "format"), $.bare_word),
+        alias(choice("type", "use", "extend", "map", "min", "max", "format"), $.bare_word),
         $.type_ref,
         $.bare_word
       ),
@@ -113,7 +128,8 @@ module.exports = grammar({
         "f32",
         "f64",
         "duration",
-        "size"
+        "size",
+        "any"
       ),
 
     type_ref: ($) => $.identifier,
@@ -161,6 +177,8 @@ module.exports = grammar({
         alias(
           choice(
             "type",
+            "use",
+            "extend",
             "map",
             "min",
             "max",
@@ -185,6 +203,7 @@ module.exports = grammar({
             "f64",
             "duration",
             "size",
+            "any",
             "url",
             "email",
             "ip",
@@ -201,9 +220,9 @@ module.exports = grammar({
         )
       ),
 
-    value: ($) => choice($.table, $.list, $.block_string, $.scalar),
+    value: ($) => choice($.value_use, $.table, $.list, $.block_string, $.scalar),
 
-    table: ($) => seq("{", repeat($.member), "}"),
+    table: ($) => seq("{", repeat(choice($.use_statement, $.extend_statement, $.member)), "}"),
     list: ($) => seq("[", repeat(seq($.value, optional(","))), "]"),
 
     scalar: ($) =>

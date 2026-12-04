@@ -50,6 +50,10 @@
           "named": true
         },
         {
+          "type": "schema_use",
+          "named": true
+        },
+        {
           "type": "size",
           "named": true
         },
@@ -85,6 +89,10 @@
       "required": false,
       "types": [
         {
+          "type": "extend_statement",
+          "named": true
+        },
+        {
           "type": "member",
           "named": true
         },
@@ -94,6 +102,10 @@
         },
         {
           "type": "type_alias",
+          "named": true
+        },
+        {
+          "type": "use_statement",
           "named": true
         }
       ]
@@ -112,6 +124,22 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "extend_statement",
+    "named": true,
+    "fields": {
+      "path": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "use_path",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -445,7 +473,15 @@
       "required": false,
       "types": [
         {
+          "type": "extend_statement",
+          "named": true
+        },
+        {
           "type": "schema_rule",
+          "named": true
+        },
+        {
+          "type": "use_statement",
           "named": true
         }
       ]
@@ -504,6 +540,10 @@
           "named": true
         },
         {
+          "type": "schema_use",
+          "named": true
+        },
+        {
           "type": "size",
           "named": true
         },
@@ -515,6 +555,22 @@
     }
   },
   {
+    "type": "schema_use",
+    "named": true,
+    "fields": {
+      "path": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "use_path",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "table",
     "named": true,
     "fields": {},
@@ -523,7 +579,15 @@
       "required": false,
       "types": [
         {
+          "type": "extend_statement",
+          "named": true
+        },
+        {
           "type": "member",
+          "named": true
+        },
+        {
+          "type": "use_statement",
           "named": true
         }
       ]
@@ -581,6 +645,45 @@
     }
   },
   {
+    "type": "use_path",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "bare_word",
+          "named": true
+        },
+        {
+          "type": "quoted_string",
+          "named": true
+        },
+        {
+          "type": "raw_string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "use_statement",
+    "named": true,
+    "fields": {
+      "path": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "use_path",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "value",
     "named": true,
     "fields": {},
@@ -603,8 +706,28 @@
         {
           "type": "table",
           "named": true
+        },
+        {
+          "type": "value_use",
+          "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "value_use",
+    "named": true,
+    "fields": {
+      "path": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "use_path",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -648,6 +771,15 @@
     "named": false
   },
   {
+    "type": "any",
+    "named": false
+  },
+  {
+    "type": "block_comment",
+    "named": true,
+    "extra": true
+  },
+  {
     "type": "block_string",
     "named": true
   },
@@ -684,6 +816,10 @@
   {
     "type": "escape_sequence",
     "named": true
+  },
+  {
+    "type": "extend",
+    "named": false
   },
   {
     "type": "f32",
@@ -828,6 +964,10 @@
   },
   {
     "type": "url",
+    "named": false
+  },
+  {
+    "type": "use",
     "named": false
   },
   {

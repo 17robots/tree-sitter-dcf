@@ -1,3 +1,11 @@
+extend base.schema.dcf
+// <- keyword.import
+//     ^ string
+
+use shared.schema.dcf
+// <- keyword.import
+//  ^ string
+
 type Port = u16 min 1
 // <- keyword.type
 //   ^ type.definition
@@ -13,6 +21,20 @@ site: string format url
 //    ^ type.builtin
 //           ^ keyword
 //                  ^ constant.builtin
+
+extra?: any
+// <- property
+//   ^ operator
+//      ^ type.builtin
+
+service: {
+  extend service.schema.dcf
+  // <- keyword.import
+  //     ^ string
+  db: use db.schema.dcf
+  //  ^ keyword.import
+  //      ^ string
+}
 
 tls?: { cert: string }
 // ^ operator

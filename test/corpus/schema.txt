@@ -203,3 +203,59 @@ path: string = /var/lib/app
     default: (value
       (scalar
         (bare_word)))))
+
+==================
+Schema use, extend, and any type
+==================
+
+extend base.schema.dcf
+use common.schema.dcf
+extra?: any
+service: {
+  extend service.schema.dcf
+  db: use db.schema.dcf
+}
+storage: use local.schema.dcf | use s3.schema.dcf
+
+---
+
+(document
+  (extend_statement
+    path: (use_path
+      (bare_word)))
+  (use_statement
+    path: (use_path
+      (bare_word)))
+  (schema_rule
+    key: (key_segment
+      (identifier))
+    type: (schema_type
+      (primitive_type)))
+  (schema_rule
+    key: (key_segment
+      (identifier))
+    type: (schema_type
+      (schema_table
+        (extend_statement
+          path: (use_path
+            (bare_word)))
+        (schema_rule
+          key: (key_segment
+            (identifier))
+          type: (schema_type
+            (schema_use
+              path: (use_path
+                (bare_word))))))))
+  (schema_rule
+    key: (key_segment
+      (identifier))
+    type: (schema_type
+      (choice_type
+        (choice_item
+          (schema_use
+            path: (use_path
+              (bare_word))))
+        (choice_item
+          (schema_use
+            path: (use_path
+              (bare_word))))))))

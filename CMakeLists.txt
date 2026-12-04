@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.13)
 
 project(tree-sitter-dcf
-        VERSION "0.4.1"
-        DESCRIPTION "Tree-sitter grammar for DCF 0.4 configuration and schema files"
+        VERSION "0.5.0"
+        DESCRIPTION "Tree-sitter grammar for DCF 0.5 configuration and schema files"
         HOMEPAGE_URL "https://github.com/17robots/tree-sitter-dcf"
         LANGUAGES C)
 

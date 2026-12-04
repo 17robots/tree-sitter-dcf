@@ -194,3 +194,63 @@ note = """
         (identifier)))
     value: (value
       (block_string))))
+
+==================
+Data use, extend, block comments, and value imports
+==================
+
+/* overlay config */
+extend base.dcf
+use logging.dcf
+backup_db = use shared/db.dcf
+routes = [
+  use routes/health.dcf
+]
+db {
+  extend base_db.dcf
+  host = prod.internal
+}
+
+---
+
+(document
+  (block_comment)
+  (extend_statement
+    path: (use_path
+      (bare_word)))
+  (use_statement
+    path: (use_path
+      (bare_word)))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (value
+      (value_use
+        path: (use_path
+          (bare_word)))))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (value
+      (list
+        (value
+          (value_use
+            path: (use_path
+              (bare_word)))))))
+  (member
+    key: (dotted_key
+      (key_segment
+        (identifier)))
+    value: (table
+      (extend_statement
+        path: (use_path
+          (bare_word)))
+      (member
+        key: (dotted_key
+          (key_segment
+            (identifier)))
+        value: (value
+          (scalar
+            (bare_word)))))))
